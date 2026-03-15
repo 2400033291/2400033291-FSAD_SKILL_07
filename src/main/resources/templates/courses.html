@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Courses</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Course List</h1>
+
+<a href="/add">Add Course</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Instructor</th>
+<th>Duration</th>
+<th>Action</th>
+</tr>
+
+<tr th:each="c : ${courses}">
+<td th:text="${c.id}"></td>
+<td th:text="${c.name}"></td>
+<td th:text="${c.instructor}"></td>
+<td th:text="${c.duration}"></td>
+
+<td>
+<a th:href="@{/delete/{id}(id=${c.id})}">Delete</a>
+</td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
